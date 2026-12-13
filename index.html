@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ऑफिशियल टेलीग्राम चैनल - अभी जुड़ें</title>
+  <style>
+    :root {
+      --bg-color: #0b1120;
+      --card-bg: #111827;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --tg-blue: #24A1DE;
+      --tg-blue-hover: #1d8ec4;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --success: #10b981;
+      --error: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-color) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .avatar-wrap {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(36, 161, 222, 0.35);
+      position: relative;
+    }
+
+    .avatar-wrap svg {
+      width: 46px;
+      height: 46px;
+      fill: #ffffff;
+      transform: translateX(-2px);
+    }
+
+    .verified-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      background: #10b981;
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: bold;
+      border: 3px solid var(--card-bg);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .subscribe-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #2aabee, #229ed9);
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      padding: 18px 24px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px -5px rgba(36, 161, 222, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .subscribe-btn:hover {
+      background: linear-gradient(135deg, #229ed9, #1b8bc2);
+      transform: translateY(-2px);
+    }
+
+    .subscribe-btn:active {
+      transform: scale(0.98);
+    }
+
+    .subscribe-btn:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .status-text {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      min-height: 20px;
+    }
+
+    .status-text.error {
+      color: var(--error);
+    }
+
+    .status-text.success {
+      color: var(--success);
+    }
+
+    /* Admin Setup Drawer (केवल ?admin=1 पर या नीचे के छोटे बटन से खुलेगा) */
+    .admin-trigger {
+      margin-top: 28px;
+      background: none;
+      border: none;
+      color: rgba(156, 163, 175, 0.35);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .admin-trigger:hover {
+      color: var(--text-muted);
+    }
+
+    .admin-panel {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border-color);
+      text-align: left;
+    }
+
+    .admin-panel.open {
+      display: block;
+    }
+
+    .admin-panel h3 {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: #38bdf8;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: 10px;
+      background: #10b981;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- चैनल आइकन -->
+    <div class="avatar-wrap">
+      <svg viewBox="0 0 24 24">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+      <div class="verified-badge">✓</div>
+    </div>
+
+    <!-- चैनल का नाम और विवरण (आप नीचे JS में या यहाँ सीधे बदल सकते हैं) -->
+    <h1 id="channelTitle">VIP ऑफिशियल चैनल</h1>
+    <p class="subtitle" id="channelSubtitle">
+      रोज़ाना एक्सक्लूसिव अपडेट्स और खास ऑफर्स पाने के लिए नीचे दिए गए बटन पर क्लिक करके हमारे टेलीग्राम चैनल से जुड़ें।
+    </p>
+
+    <!-- केवल एक प्रमुख सब्सक्राइबर बटन -->
+    <button id="subscribeBtn" class="subscribe-btn" onclick="handleSubscribe()">
+      <span class="spinner" id="btnSpinner"></span>
+      <span id="btnText">सब्सक्राइब करें (Subscribe)</span>
+    </button>
+
+    <div id="statusMsg" class="status-text"></div>
+
+    <!-- एडमिन सेटअप टॉगल -->
+    <button class="admin-trigger" onclick="toggleAdmin()">⚙️ Setup</button>
+
+    <!-- Admin Configuration Panel -->
+    <div id="adminPanel" class="admin-panel">
+      <h3>बॉट और लिंक सेटअप</h3>
+
+      <div class="form-group">
+        <label>चैनल का नाम (Title)</label>
+        <input type="text" id="cfgTitle" placeholder="VIP ऑफिशियल चैनल" />
+      </div>
+
+      <div class="form-group">
+        <label>मोड चुनें (लिंक कैसे जनरेट हो)</label>
+        <select id="cfgMode" onchange="updateModeFields()">
+          <option value="bot_start">1. Telegram Bot Start Link (Imran_invvite_bot)</option>
+          <option value="bot_api">2. Direct Telegram Bot API (ऑटो यूनिक चैनल लिंक)</option>
+          <option value="custom_webhook">3. Custom Tracking / Redirect URL</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="grpBotUser">
+        <label>Bot Username (बिना @ के)</label>
+        <input type="text" id="cfgBotUser" value="Imran_invvite_bot" />
+      </div>
+
+      <div class="form-group" id="grpBotToken" style="display:none;">
+        <label>Bot API Token (BotFather से मिला टोकन)</label>
+        <input type="text" id="cfgBotToken" placeholder="123456789:ABCdefGHIjklMNO..." />
+      </div>
+
+      <div class="form-group" id="grpChatId" style="display:none;">
+        <label>Channel ID (जैसे -1001234567890)</label>
+        <input type="text" id="cfgChatId" placeholder="-100xxxxxxxxxx" />
+      </div>
+
+      <div class="form-group" id="grpWebhook" style="display:none;">
+        <label>Tracking / Generator URL</label>
+        <input type="text" id="cfgWebhook" placeholder="https://yourdomain.com/redirect.php" />
+      </div>
+
+      <button class="save-btn" onclick="saveConfig()">सेटिंग्स सेव करें</button>
+    </div>
+  </div>
+
+  <script>
+    // डिफ़ॉल्ट कॉन्फ़िगरेशन (आप सीधे यहाँ भी अपनी वैल्यू डाल सकते हैं)
+    const DEFAULT_CONFIG = {
+      title: "VIP ऑफिशियल चैनल",
+      mode: "bot_start", // 'bot_start' | 'bot_api' | 'custom_webhook'
+      botUsername: "Imran_invvite_bot",
+      botToken: "",      // यदि mode = 'bot_api' है तो यहाँ अपना Bot Token डालें
+      chatId: "",        // यदि mode = 'bot_api' है तो यहाँ अपना Channel ID (-100...) डालें
+      webhookUrl: ""     // यदि mode = 'custom_webhook' है तो अपना रीडायरेक्ट URL डालें
+    };
+
+    function getConfig() {
+      const saved = localStorage.getItem("tg_lp_config");
+      return saved ? { ...DEFAULT_CONFIG, ...JSON.parse(saved) } : DEFAULT_CONFIG;
+    }
+
+    // हर कस्टमर के लिए यूनिक uid_ जेनरेट करें (जैसा आपके स्क्रीनशॉट में दिख रहा है)
+    function generateUniqueUid() {
+      const randPart = Math.floor(100000000 + Math.random() * 900000000);
+      const seqPart = Math.floor(1000 + Math.random() * 9000);
+      return `uid_${randPart}_${seqPart}`;
+    }
+
+    function initPage() {
+      const cfg = getConfig();
+      document.getElementById("channelTitle").textContent = cfg.title;
+
+      // Form में पुरानी वैल्यू भरें
+      document.getElementById("cfgTitle").value = cfg.title;
+      document.getElementById("cfgMode").value = cfg.mode;
+      document.getElementById("cfgBotUser").value = cfg.botUsername;
+      document.getElementById("cfgBotToken").value = cfg.botToken;
+      document.getElementById("cfgChatId").value = cfg.chatId;
+      document.getElementById("cfgWebhook").value = cfg.webhookUrl;
+      updateModeFields();
+
+      // अगर URL में ?admin=1 है तो सेटअप पैनल अपने आप खोलें
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "1") {
+        document.getElementById("adminPanel").classList.add("open");
+      }
+    }
+
+    function toggleAdmin() {
+      document.getElementById("adminPanel").classList.toggle("open");
+    }
+
+    function updateModeFields() {
+      const mode = document.getElementById("cfgMode").value;
+      document.getElementById("grpBotUser").style.display = mode === "bot_start" ? "block" : "none";
+      document.getElementById("grpBotToken").style.display = mode === "bot_api" ? "block" : "none";
+      document.getElementById("grpChatId").style.display = mode === "bot_api" ? "block" : "none";
+      document.getElementById("grpWebhook").style.display = mode === "custom_webhook" ? "block" : "none";
+    }
+
+    function saveConfig() {
+      const newCfg = {
+        title: document.getElementById("cfgTitle").value.trim() || DEFAULT_CONFIG.title,
+        mode: document.getElementById("cfgMode").value,
+        botUsername: document.getElementById("cfgBotUser").value.trim().replace("@", ""),
+        botToken: document.getElementById("cfgBotToken").value.trim(),
+        chatId: document.getElementById("cfgChatId").value.trim(),
+        webhookUrl: document.getElementById("cfgWebhook").value.trim()
+      };
+      localStorage.setItem("tg_lp_config", JSON.stringify(newCfg));
+      document.getElementById("channelTitle").textContent = newCfg.title;
+      setStatus("सेटिंग्स सेव हो गई हैं!", "success");
+      setTimeout(() => {
+        document.getElementById("adminPanel").classList.remove("open");
+        setStatus("", "");
+      }, 1200);
+    }
+
+    function setLoading(isLoading, text = "सब्सक्राइब करें (Subscribe)") {
+      const btn = document.getElementById("subscribeBtn");
+      const spinner = document.getElementById("btnSpinner");
+      const btnText = document.getElementById("btnText");
+      btn.disabled = isLoading;
+      spinner.style.display = isLoading ? "inline-block" : "none";
+      btnText.textContent = text;
+    }
+
+    function setStatus(msg, type = "") {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      el.className = "status-text " + type;
+    }
+
+    async function handleSubscribe() {
+      const cfg = getConfig();
+      const uid = generateUniqueUid();
+
+      // Instagram URL से आने वाले UTM या fbclid पैरामीटर्स भी साथ भेजें
+      const urlParams = new URLSearchParams(window.location.search);
+      const sourceParam = urlParams.get("utm_source") || urlParams.get("fbclid") || "ig";
+
+      setLoading(true, "आपका लिंक तैयार हो रहा है...");
+      setStatus("नया यूनिक इनवाइट लिंक जनरेट किया जा रहा है...");
+
+      try {
+        // 1. यदि Direct Telegram Bot API सेट है -> नया इनवाइट लिंक बनाएँ
+        if (cfg.mode === "bot_api" && cfg.botToken && cfg.chatId) {
+          const apiUrl = `https://api.telegram.org/bot${cfg.botToken}/createChatInviteLink`;
+          const res = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: cfg.chatId,
+              name: uid,
+              member_limit: 1
+            })
+          });
+          const data = await res.json();
+
+          if (data.ok && data.result && data.result.invite_link) {
+            setStatus("लिंक तैयार है! टेलीग्राम खुल रहा है...", "success");
+            window.location.href = data.result.invite_link;
+            return;
+          } else {
+            throw new Error(data.description || "Telegram API से नया लिंक नहीं बन पाया।");
+          }
+        }
+
+        // 2. यदि Custom Webhook / Tracking URL सेट है
+        if (cfg.mode === "custom_webhook" && cfg.webhookUrl) {
+          const separator = cfg.webhookUrl.includes("?") ? "&" : "?";
+          window.location.href = `${cfg.webhookUrl}${separator}uid=${encodeURIComponent(uid)}&src=${encodeURIComponent(sourceParam)}`;
+          return;
+        }
+
+        // 3. डिफ़ॉल्ट: Imran_invvite_bot के स्टार्ट लिंक पर यूनिक uid के साथ भेजें
+        const botUser = cfg.botUsername || "Imran_invvite_bot";
+        const targetUrl = `https://t.me/${botUser}?start=${encodeURIComponent(uid)}`;
+        setStatus("टेलीग्राम बॉट पर रीडायरेक्ट किया जा रहा है...", "success");
+        window.location.href = targetUrl;
+
+      } catch (err) {
+        setLoading(false);
+        setStatus("त्रुटि: " + err.message, "error");
+      }
+    }
+
+    initPage();
+  </script>
+</body>
+</html>
